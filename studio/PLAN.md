@@ -2,9 +2,13 @@
 
 A small visual editor for producing **showcase websites** for local businesses, fast. Pick a niche
 template, fill a short form or click elements on a live canvas to change text, images, colours, fonts and
-animation, then export a static site (HTML, CSS, a little JS) or share a link. The showcase is for pitching:
-the quote form does not submit. When a client pays, Claude Code turns the exported project into the
+animation, then export a static site (HTML, CSS, a little JS) to a folder on your computer. The showcase is
+for pitching: the quote form does not submit. When a client pays, Claude Code turns the project into the
 real, functional site.
+
+**Everything is local.** The Studio runs on your own computer, stores projects as plain folders on your disk,
+and never uploads, publishes or shares anything. If you decide someone should see a showcase, you publish the
+exported folder yourself with a host of your choice, and take it down after they have seen it (section 10).
 
 Status: plan only. Nothing in this document is built yet. It builds on `kitchen-template/`, which already
 contains a working renderer, theme maths, image pipeline, quote funnel and five colour themes.
@@ -17,11 +21,11 @@ contains a working renderer, theme maths, image pipeline, quote funnel and five 
 | --- | --- | --- |
 | 1 | **Structured editing, not a free-form canvas.** Click, inline-edit, drag images onto slots, drag sections up and down, switch section variants. No pixel positioning. | Free positioning is what makes Webflow and Framer years of work, and it breaks mobile layouts and the conversion structure that is the product. Structured editing ships in weeks and every output stays responsive and on-strategy. |
 | 2 | **One renderer for everything.** The same `engine` renders the editor canvas, the exported showcase and the production build. | No drift between what you see, what the client sees and what ships. The existing `kitchen-template/src/render.js` becomes this engine. |
-| 3 | **Local-first web app, no backend in v1.** Runs in the browser, saves to IndexedDB, exports a zip. | Zero hosting cost, zero accounts, works offline, nothing to secure. A backend arrives only for share links (Phase 3). |
+| 3 | **Fully local. Nothing is ever published from the app.** One command (`npm run studio`) starts a tiny server on `127.0.0.1` and opens the editor in your browser. Projects are plain folders on disk (`studio-data/projects/<business>/project.json` + `images/`). Exports go to `studio-data/exports/`. | You stay in control of who sees what. Zero hosting cost, no accounts, works offline. Plain folders are easy to back up, and Claude Code can read a project straight from disk when it is time to build the real site, with no export step and very few tokens. |
 | 4 | **Content is JSON, not HTML.** A project is `project.json` + images. | Claude reads and edits small JSON instead of big HTML, which keeps token costs low for template updates and production builds. |
 | 5 | **Motion (MIT) for animation, not GSAP.** | GSAP is free but under a proprietary licence that reportedly prohibits use in no-code visual animation tools competing with Webflow. That is close to what this app is. Motion is MIT, small, and covers every preset below. |
 | 6 | **Palettes come from the client's own logo and photos first.** Built-in generator and curated palettes next, an external API last. | Extraction is free, offline and on-brand. Colormind is non-commercial only and plain HTTP. Color Hunt and Coolors have no confirmed public API. The Color API (free, no key) is a nice optional extra. |
-| 7 | **Curated Google Fonts catalogue bundled with the app.** | The Google Fonts Developer API needs a key. A bundled list of about 60 good fonts plus about 25 tested pairings is faster, needs no key, and stops bad choices. The full catalogue becomes an optional setting. |
+| 7 | **Curated Google Fonts, stored locally.** About 60 fonts and 25 tested pairings are downloaded once at install (Google Fonts are OFL-licensed, so self-hosting is allowed) and copied into each export. | No API key, works offline, and exported showcases make no requests to Google. The full Google catalogue is an optional setting that needs your own free API key. |
 | 8 | **Guardrails over freedom.** Contrast auto-check, required alt text, "unverified claim" flags, placeholder detection. | The user is selling "conversion-focused". The tool should make it hard to ship something that is not. |
 
 ---
@@ -36,7 +40,7 @@ contains a working renderer, theme maths, image pipeline, quote funnel and five 
 - Form-based editing (a wizard plus an inspector) and canvas-based editing (click to select, inline text).
 - Text, logo, colours, fonts, images, section order, section visibility, section variants, animation style.
 - Device preview: desktop, tablet, mobile.
-- Export a showcase zip. Later, one-click share link.
+- Export a showcase as a folder (and a zip of it) on your computer.
 - A project library with simple pipeline status (draft, sent, won, lost).
 - Handoff package so Claude Code can build the functional site cheaply.
 
@@ -44,7 +48,7 @@ contains a working renderer, theme maths, image pipeline, quote funnel and five 
 - Free-form positioning, custom layouts, arbitrary new pages.
 - Working forms, CMS, blogs, e-commerce, logins in showcase sites.
 - Multi-user collaboration, comments, roles.
-- Hosting client production sites inside the app.
+- Publishing, hosting, share links, uploads or analytics of any kind. The app never sends a showcase anywhere.
 
 ---
 
@@ -63,15 +67,16 @@ contains a working renderer, theme maths, image pipeline, quote funnel and five 
 - Right panel (inspector): every field for the selected element, as a form.
 - Top bar: device toggle, undo/redo, Theme, Checks (warnings count), Export.
 
-**C. Export or share**
-- **Export showcase**: a zip with `index.html`, `quote.html`, `css/`, `js/`, `images/`. Demo-mode form,
-  noindex, optional "design preview" bar. Drag it into Netlify Drop for a link.
-- **Share link** (Phase 3): one click, returns an unlisted URL.
+**C. Export (stays on your computer)**
+- **Export showcase**: writes `studio-data/exports/<business>-showcase/` (and a `.zip` of it) with
+  `index.html`, `quote.html`, `css/`, `js/`, `fonts/`, `images/`. Demo-mode form, noindex, optional
+  "design preview" bar. Double-click `index.html` to view it offline.
+- **Open folder** button reveals it in Finder or Explorer. What happens next is your decision (section 10).
 
 **D. Client says yes, so build the real site (Claude Code)**
-- Export **Handoff** (`project.json` + images + an auto-written `HANDOFF.md`). Tell Claude Code:
-  "Build production from this handoff." It runs the CLI build with the form endpoint and domain filled in.
-  The whole site is generated by code, and Claude only wires the functional parts.
+- The project folder already is the handoff: `project.json`, images and an auto-written `HANDOFF.md`.
+  Tell Claude Code: "Build production for studio-data/projects/slate." It runs the CLI build with the form
+  endpoint and domain filled in. The whole site is generated by code, and Claude only wires the functional parts.
 
 **E. Update a template (Claude Code)**
 - "Update the kitchen template: add a variant of the hero with a full-bleed image." Claude edits one section
@@ -94,7 +99,7 @@ Project (one per business)
  ├─ business   name, city, state, phone, email, licence, claims{}, proof{}
  ├─ theme      tokens (colours, typography roles, radius, motion)
  ├─ sections[] {id, type, variant, hidden, props}
- ├─ assets     logo + images (blobs in IndexedDB, referenced by id)
+ ├─ assets     logo + images (files in the project's images/ folder, referenced by id)
  └─ meta       status, notes, follow-up date, createdAt, updatedAt
 ```
 
@@ -135,19 +140,20 @@ already built is lost.
 
 ```mermaid
 flowchart LR
-  subgraph Studio["Studio (React app in the browser)"]
-    UI["Panels: Layers · Inspector · Theme · Checks"] --> Store["Store (Zustand + undo history)"]
-    Store --> Engine1["engine.render(project, mode=edit)"]
-    Engine1 --> Frame["Canvas iframe (morphdom patch)"]
-    Frame -- "postMessage: select / inline edit / drop image" --> Store
-    Store <--> DB[("IndexedDB: projects + image blobs")]
-    Store --> Exporter["Exporter (JSZip)"]
+  subgraph PC["Your computer (nothing leaves it)"]
+    subgraph Studio["Studio UI (React, in your browser at 127.0.0.1)"]
+      UI["Panels: Layers · Inspector · Theme · Checks"] --> Store["Store (Zustand + undo history)"]
+      Store --> Engine1["engine.render(project, mode=edit)"]
+      Engine1 --> Frame["Canvas iframe (morphdom patch)"]
+      Frame -- "postMessage: select / inline edit / drop image" --> Store
+    end
+    Store <--> Server["Local server (Node, 127.0.0.1 only)"]
+    Server <--> Disk[("studio-data/projects/<business>/ project.json + images/")]
+    Server --> Exports[("studio-data/exports/<business>-showcase/ + .zip")]
+    Disk --> Claude["Claude Code: production build via CLI"]
+    Templates[("packages/templates")] --> Engine1
   end
-  Exporter --> Zip["showcase.zip / handoff.zip"]
-  Zip --> Drop["Netlify Drop (manual, Phase 1)"]
-  Exporter --> Fn["Publish function (Phase 3)"] --> Host["Unlisted preview URL"]
-  Zip --> Claude["Claude Code: production build via CLI"]
-  Templates[("templates/<category>/<template>")] --> Engine1
+  Exports -. "only if YOU decide: manual upload, then delete" .-> Host["Any static host"]
 ```
 
 ### Repository layout (monorepo)
@@ -155,9 +161,10 @@ flowchart LR
 ```
 /packages/engine        isomorphic renderer + schemas + theme maths (from kitchen-template/src)
 /packages/templates     kitchen-classic/ (manifest, sections, css, defaults, thumbnails)
-/apps/studio            the editor (Vite + React + TypeScript)
+/apps/studio            the editor UI (Vite + React + TypeScript)
+/apps/studio-server     tiny local Node server: reads/writes project folders, encodes images, writes exports
 /apps/cli               build.js / new.js (today's kitchen-template CLI, using packages/engine)
-/functions/publish      Phase 3 share-link function
+/studio-data            your projects and exports (git-ignored by default; your call whether to version it)
 ```
 
 ### Stack
@@ -168,14 +175,16 @@ flowchart LR
 | UI primitives | Radix UI + Tailwind | Accessible popovers, dialogs and tabs without building them |
 | State + undo | Zustand + `zundo` | Tiny, with built-in temporal undo/redo |
 | Drag and drop | `dnd-kit` | Accessible, keyboard-friendly sortable lists for sections |
-| Storage | Dexie (IndexedDB) + `navigator.storage.persist()` | Large local storage for images, survives reloads |
+| Local server | Node (built-in `http`, or Fastify) bound to `127.0.0.1`, started by `npm run studio` | Lets the browser UI read and write real folders on your disk. Not reachable from other devices |
+| Storage | Plain folders: `project.json` + `images/` per business, written atomically (write temp file, then rename) | Survives browser resets, easy to back up or copy, and readable by Claude Code without any export |
 | Schema | Zod | One schema validates the inspector forms, imports and exports |
 | Preview patching | `morphdom` | Updates the iframe DOM in place, keeps scroll position, no flicker |
 | Colour maths | `culori` (OKLCH) | Perceptual palettes and reliable contrast fixes |
 | Colour picker | `react-colorful` + the browser EyeDropper API | Tiny picker. EyeDropper works in Chromium browsers only, so hide it elsewhere |
 | Image crop | `react-easy-crop` | Crop to slot aspect ratios, set a focal point |
-| Image encode | Canvas / OffscreenCanvas to WebP 800w + 1600w | No server. Falls back to JPEG where WebP encoding is unsupported |
-| Zip | JSZip | Export and import |
+| Image encode | `sharp` in the local server (WebP 800w + 1600w, keeps a 2400 px master) | Faster and more consistent than browser encoding, and works in every browser |
+| Zip | JSZip (or `archiver` in the server) | Zip copies of exports, import of project zips |
+| Fonts | `@fontsource/*` packages for the curated list | Font files live in `node_modules`, so nothing is fetched while you work |
 | Animation (exported sites) | Motion (MIT) | Small, covers every preset |
 | Tests | Vitest, Playwright | Unit tests, end-to-end flows, visual snapshots |
 
@@ -272,8 +281,9 @@ Order of sources, best first:
 2. **From a photo**: same extraction on the hero image, for clients with no usable logo.
 3. **Harmonies** from any picked colour in OKLCH: complementary, analogous, split, monochrome.
 4. **Curated palettes**: about 30 hand-checked palettes suited to trades (stone, timber, navy, sage and so on).
-5. **Optional: The Color API** (`thecolorapi.com/scheme`, free, no key) as an extra "Inspire me" source.
-   Treat it as optional: if it is down, nothing breaks.
+5. **Optional, off by default: The Color API** (`thecolorapi.com/scheme`, free, no key) as an extra
+   "Inspire me" source. It is the only feature that talks to the internet, it sends a single hex colour and
+   nothing else, and a setting switches it on. Everything above works offline.
 - **EyeDropper:** pick a colour from anywhere on screen (Chromium browsers only, hidden elsewhere).
 - **Contrast guard:** every palette passes through the existing `theme.js` checks. Failing accents get a
   "Fix" button that shifts lightness in OKLCH until text passes 4.5:1, keeping the hue.
@@ -284,10 +294,10 @@ Order of sources, best first:
   size (fluid `clamp()`), line height and letter-spacing.
 - **Pairings first:** a picker of about 25 tested pairings (for example Archivo + Inter, Fraunces + Inter,
   Manrope + Source Serif) with a live sample. Changing individual fonts is under "Customise".
-- **Catalogue:** a bundled JSON of about 60 curated Google Fonts with their weights. A setting to load the
-  full catalogue with your own free Google Fonts API key.
-- **Loading:** editor and export use one Google Fonts CSS link containing only the weights actually used.
-  Optional later: self-host the WOFF2 files in the export (Google Fonts are OFL-licensed, which permits this).
+- **Catalogue:** about 60 curated Google Fonts installed locally through `@fontsource` packages. A setting to
+  add the full catalogue with your own free Google Fonts API key (the only other optional network feature).
+- **Loading:** the editor serves fonts from your disk. Exports copy in only the WOFF2 files for the weights
+  actually used, with `@font-face` rules, so a showcase opened from a folder looks right with no internet.
 
 ### Shape and density
 Radius (sharp, soft, round), spacing density (compact, comfortable, airy), button style (solid, outline).
@@ -319,36 +329,46 @@ hijacking: it hurts usability and accessibility more than it impresses.
 
 ## 9. Export spec
 
-**Showcase export (`<business>-showcase.zip`)**
+**Showcase export (folder `studio-data/exports/<business>-showcase/` plus a `.zip` copy)**
 ```
-index.html  quote.html  css/styles.css  js/site.js  js/motion-presets.js  images/*.webp  robots.txt
+index.html  quote.html  css/styles.css  js/site.js  js/motion-presets.js  fonts/*.woff2  images/*.webp  robots.txt
 ```
+- **Self-contained:** no CDN, no Google Fonts requests, no analytics, no external scripts. It opens correctly
+  from the folder with no internet, and works unchanged on any static host if you choose to publish it.
 - Form in **demo mode**: on submit, shows "This is a design preview. On the live site this goes straight to
   your inbox." Nothing is sent anywhere.
 - `noindex, nofollow` and a `Disallow: /` robots file. Optional "Design preview" bar (on by default).
 - All editor attributes removed. Images at 800w and 1600w WebP. Target under 1.5 MB total.
 
-**Handoff export (`<business>-handoff.zip`)**
-- `project.json`, the original images, and an auto-written `HANDOFF.md`:
-  business facts, template id and version, what is verified and what is not, and a checklist for production
-  (form endpoint, domain, licence check, analytics).
-- Claude Code runs `apps/cli build --project project.json --production`. Claude's work is limited to
-  connecting the form, domain and analytics, which keeps the token cost small.
+**Handoff (no export needed)**
+- Each project folder keeps an up-to-date `HANDOFF.md` next to `project.json`: business facts, template id
+  and version, what is verified and what is not, and a production checklist (form endpoint, domain, licence
+  check, analytics).
+- Claude Code runs `apps/cli build --project studio-data/projects/<business> --production`. Claude's work is
+  limited to connecting the form, domain and analytics, which keeps the token cost small.
 
-**Import:** drop a handoff zip back into the Studio to continue editing (and as a backup format).
+**Backup and import:** "Export project as zip" and "Import project zip" for moving a project between computers.
 
 ---
 
-## 10. Sharing links
+## 10. Showing a showcase to someone (outside the app, your decision)
 
-- **Phase 1: manual.** Export the showcase zip, drag it into Netlify Drop or Cloudflare Pages, copy the link.
-- **Phase 3: one click.** A tiny serverless function (Netlify Functions or a Cloudflare Worker) receives the zip
-  and deploys it with the provider API to an unlisted URL like `slate-k7f3.yourdomain.app`. The deploy
-  token stays on the server. Calling Netlify's deploy API straight from the browser runs into CORS errors and
-  would expose the token, so this function is required.
-- Each link: noindex, optional expiry date, and a version history (resharing updates the same URL).
-- Optional later: a tiny "viewed" ping so the pipeline can show "Opened 2 times". Disclose it in your
-  outreach terms.
+The Studio has no publish button and never will. When you decide a client should see a showcase, pick the
+lightest option that works:
+
+1. **No publishing at all:** screen-record a 60 to 90 second walkthrough of the exported folder open in your
+   browser, or share your screen on a call. Nothing goes online.
+2. **Temporary publish, then take it down:** upload the exported folder to any static host you like (for
+   example a drag-and-drop deploy on Netlify or Cloudflare Pages), send the link, and delete the site after
+   they have viewed it.
+
+**Hygiene for temporary publishing** (the app prints this checklist next to every export):
+- Use a random-looking site name, never the business name (for example `oak-7k3f`), so it cannot be found by guessing.
+- Keep the built-in `noindex` and robots `Disallow` (on by default in showcase exports), so search engines skip it.
+- Keep the "Design preview" bar on, so nobody mistakes it for the business's real site.
+- Delete the site, not just the files, once it has been viewed. Then open the link to confirm it is gone.
+  Copies can linger briefly in caches, so publish only what you are comfortable being seen.
+- The project's pipeline card has a field for "Published at" and "Taken down on", so nothing is forgotten online.
 
 ---
 
@@ -385,10 +405,14 @@ index.html  quote.html  css/styles.css  js/site.js  js/motion-presets.js  images
 - Escape all text in the renderer (already done in `render.js`). Sanitise uploaded SVG logos with DOMPurify,
   or rasterise them to PNG.
 - The canvas iframe is sandboxed. Messages are origin-checked and schema-validated.
-- No secrets in exports. The publish token lives only in the serverless function.
-- Client photos and logos belong to the client: keep showcases unlisted and noindex, and do not publish to their
-  domain before they agree.
-- Licences: Google Fonts (OFL), Motion (MIT), Radix, dnd-kit, Zustand, Dexie, JSZip, culori, morphdom (all
+- **Local only:** the server listens on `127.0.0.1` (never `0.0.0.0`), so other devices on your network cannot
+  reach it. It only reads and writes inside `studio-data/`, rejecting any path that tries to escape it.
+- **No outbound traffic by default:** no telemetry, no analytics, no update checks, no CDN. The only network
+  features (The Color API, full Google Fonts catalogue) are opt-in settings, clearly labelled.
+- No secrets in exports, and exports contain no tracking.
+- Client photos and logos belong to the client: keep showcases local, and if you publish one temporarily,
+  keep it noindex and take it down after viewing.
+- Licences: Google Fonts (OFL), Motion (MIT), Radix, dnd-kit, Zustand, JSZip, sharp, culori, morphdom, @fontsource (all
   permissive). **GSAP excluded** because of its licence restriction on visual animation tools. Colormind excluded
   (non-commercial terms).
 
@@ -401,11 +425,11 @@ Effort is in focused Claude Code build sessions, a rough guide, not a promise.
 | Phase | Scope | Done when | Effort |
 | --- | --- | --- | --- |
 | **0. Engine** | Move `kitchen-template/src` into `packages/engine` as TypeScript, section-array content model, Zod schemas, `edit` vs `export` render modes, client.json converter. CLI keeps working | Existing Slate project renders identically through the new engine (visual snapshot match) | 1 to 2 |
-| **1. MVP editor** | Library, new project, quick-start wizard, inspector forms for every field, live iframe preview, device toggle, undo/redo, autosave, showcase + handoff export, import | You can make the Slate pitch from scratch and export it in under 10 minutes | 3 to 4 |
+| **1. MVP editor** | `npm run studio` local server, library of project folders, new project, quick-start wizard, inspector forms for every field, live iframe preview, device toggle, undo/redo, autosave to disk, self-contained showcase export, project zip import/export | You can make the Slate pitch from scratch and export a folder that opens offline in under 10 minutes, with no network requests (checked in a test) | 3 to 4 |
 | **2. Canvas + Theme studio** | Click-to-select, inline text editing, image drop, crop and focal point, section drag reorder and visibility, variants for hero/gallery/cta, palette from logo, harmonies, curated palettes, font pairings with type roles, contrast fixer, animation presets, Checks panel | A new pitch takes 3 minutes with the wizard plus a few canvas tweaks, and Checks reaches zero | 3 to 4 |
-| **3. Share + pipeline** | Publish function, unlisted links with versions, project status, notes, follow-up dates, optional view ping | Click Share, get a link in under 10 seconds | 2 |
+| **3. Pipeline + safety** | Project status, notes, follow-up dates, "Published at / Taken down on" fields with reminders, temporary-publish checklist next to each export, one-click "Back up all projects" zip | Every lead's state is visible at a glance, and no temporary publish is forgotten | 1 to 2 |
 | **4. Second niche** | Category picker, template authoring kit, thumbnails script, second category (for example bathroom renovation) | A new niche costs one session | 1 to 2 |
-| **Later** | Desktop app (Tauri) if needed, self-hosted fonts in export, more section variants, PDF one-pager of the pitch | Only when a real need appears | |
+| **Later** | Desktop app wrapper (Tauri) if double-click launching matters, more section variants, PDF one-pager of the pitch | Only when a real need appears | |
 
 **Recommended first build session:** Phase 0 plus the skeleton of Phase 1 (library, wizard, inspector, preview,
 export). That is enough to use it for real pitches immediately and to learn what actually slows you down.
@@ -427,7 +451,8 @@ export). That is enough to use it for real pitches immediately and to learn what
 | Risk | Mitigation |
 | --- | --- |
 | Scope creep toward a Webflow clone | Decision 1 is a hard rule. New layout needs become section variants, not freeform tools |
-| Browser storage cleared, projects lost | `storage.persist()`, a "last backup" reminder, one-click "Export all projects" |
+| Disk failure or lost laptop | Projects are plain folders: back up `studio-data/` with whatever you already use (an external drive, or a private Git repo). A "last backup" reminder in the library |
+| A temporary publish is forgotten online | "Published at / Taken down on" fields with a reminder, and the checklist in section 10 |
 | Large photos make the editor slow | Downscale on import (keep a 2400 px master), render previews from 800w copies |
 | Licence surprises in dependencies | Licence check in CI; the stack list above is permissive-only |
 | Template update breaks old projects | Pinned versions, migrations, and visual snapshot tests per version |
@@ -438,10 +463,13 @@ export). That is enough to use it for real pitches immediately and to learn what
 
 ## 17. Questions to settle before Phase 1
 
-1. **Where you run it:** browser web app (recommended: works anywhere, deploy the Studio free to Vercel or
-   Netlify behind a password) or a desktop app.
-2. **Share-link domain:** a cheap domain of your own for preview links (looks more professional than a
-   generic `netlify.app` link), or the free host subdomain for now.
+Settled: the Studio runs locally (`npm run studio` on your computer), stores projects as folders, and never
+publishes anything. You publish exports yourself, temporarily, when you choose.
+
+1. **Your computer:** Windows or Mac? It affects the install steps (Node and `sharp` install cleanly on both)
+   and whether a double-click launcher is worth adding.
+2. **Where `studio-data/` lives:** inside this repo (git-ignored), or a separate folder such as
+   `Documents/PitchStudio` so client photos never end up in a Git repository.
 3. **Second niche:** choose it early so the section library is designed for two niches from the start.
 
 ---
@@ -451,4 +479,3 @@ export). That is enough to use it for real pitches immediately and to learn what
 - Motion vs GSAP (vendor comparison): [motion.dev](https://motion.dev/docs/gsap-vs-motion)
 - Colour APIs: [Colormind API terms](http://colormind.io/api-access/), [The Color API listing](https://freeapihub.com/apis/thecolorapi)
 - Google Fonts Developer API (needs a key): [developers.google.com](https://developers.google.com/fonts/docs/developer_api)
-- Netlify zip deploys and browser CORS: [Netlify zip deploy guide](https://developers.netlify.com/guides/deploy-zip-file-to-production-website/), [forum thread on CORS](https://answers.netlify.com/t/the-access-control-allow-origin-header-contains-multiple-values-but-only-one-is-allowed-when-trying-to-deploy-zip-file-through-netlify-api-endpoint/78674)
