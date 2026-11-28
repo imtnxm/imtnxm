@@ -1,0 +1,111 @@
+{
+  "name": "",
+  "city": "",
+  "state": "",
+  "region": "",
+  "url": "",
+  "theme": "slate-oak",
+  "logo": { "image": "", "text": "", "sub": "Kitchen Renovations" },
+  "contact": { "phone": "", "phoneDisplay": "", "email": "" },
+  "licence": "",
+  "abn": "",
+  "claims": { "licensed": false, "insured": false },
+  "offer": { "label": "Book my free consult", "free": true },
+  "proof": { "rating": "", "reviewCount": "", "reviewsUrl": "", "yearsTrading": "", "kitchensCompleted": "", "priceFrom": "" },
+  "reviews": [],
+  "formEndpoint": "",
+  "bookingUrl": "",
+  "gtmId": "",
+  "images": { "hero": "", "heroAlt": "A finished kitchen", "projects": [] },
+  "sections": ["services", "projects", "process", "expect", "reviews", "faq", "final"],
+
+  "seo": {
+    "title": "Kitchen Renovations {city} | {name}",
+    "description": "Kitchen renovation specialists in {city}. Custom cabinetry, benchtops and complete kitchen overhauls. Book a free design consultation with {name}."
+  },
+
+  "hero": {
+    "headline": "Your {city} kitchen, designed in detail and *built without the drama.*",
+    "sub": "Custom cabinetry, benchtops and complete kitchen overhauls from one {city} team.",
+    "tags": [],
+    "placeholder": "Suburb or postcode",
+    "button": "Start my quote →"
+  },
+
+  "services": {
+    "eyebrow": "What we do",
+    "title": "Everything your new kitchen needs, from one team.",
+    "intro": "We specialise in complete kitchen overhauls, with quality materials, precise craftsmanship and clear communication from the first visit to the final handover.",
+    "items": [
+      { "key": "cabinetry", "icon": "cabinet", "title": "Custom cabinetry", "text": "Built-to-order storage that makes the most of your space and suits how you cook, in the style you choose.", "cta": "Quote my cabinetry" },
+      { "key": "benchtops", "icon": "bench", "title": "Benchtop installation", "text": "Benchtops measured and fitted with precision, in materials chosen for durability and the way they look in your home.", "cta": "Quote my benchtops" },
+      { "key": "full", "icon": "design", "title": "Design & consultation", "text": "Planning sessions to settle the layout, choose finishes and integrate your appliances before any work begins.", "cta": "Book my free consult" }
+    ]
+  },
+
+  "projects": {
+    "eyebrow": "Our work",
+    "title": "Recent projects",
+    "intro": "See the finishes, joinery and detail that go into every kitchen. Spot a style you like? Tell us and we will build your quote around it.",
+    "cta": "Want a kitchen like this? →",
+    "footnote": "Every kitchen starts with a free conversation about how you live and what you want to change."
+  },
+
+  "process": {
+    "eyebrow": "How it works",
+    "title": "A clear process from first visit to final handover.",
+    "intro": "You always know what happens next, who is doing it, and what you need to decide.",
+    "steps": [
+      { "title": "Free consultation", "text": "We visit your home, look at the space and talk through your layout, finishes and budget. No obligation to proceed." },
+      { "title": "Design & quote", "text": "We plan the layout, select finishes and integrate your appliances, then give you a written quote you can read at your own pace." },
+      { "title": "Build", "text": "Your cabinetry is built and fitted, benchtops are installed with precision, and we keep you informed throughout." },
+      { "title": "Handover", "text": "We finish the details, walk you through your new kitchen and make sure you are happy with the result." }
+    ]
+  },
+
+  "expect": {
+    "eyebrow": "What you can expect",
+    "title": "A renovation you can feel relaxed about.",
+    "items": [
+      { "title": "Clear communication", "text": "Plain answers, regular updates and no surprises while the build is underway." },
+      { "title": "Premium finishes", "text": "Quality materials from trusted suppliers, chosen for durability and the way they look in your home." },
+      { "title": "A free consultation first", "text": "Meet us, share your ideas and get honest advice before you commit to anything." }
+    ]
+  },
+
+  "reviewsSection": { "eyebrow": "What clients say", "title": "Kind words from {city} homeowners." },
+
+  "faq": {
+    "eyebrow": "Before you enquire",
+    "title": "Questions homeowners ask us.",
+    "intro": "Not covered here? Tell us in the quote form and we will get back to you.",
+    "button": "Ask us your question",
+    "items": [
+      { "q": "How much does a kitchen renovation cost in {city}?", "a": "It depends on your layout, cabinetry, benchtops and appliances. After a free consultation we give you a written quote so you can compare like for like. Tell us your budget range in the quote form and we will say honestly what is realistic." },
+      { "q": "What happens in the free consultation?", "a": "We visit your home, look at the space, and talk through layout, finishes and budget. There is no obligation to proceed.", "needs": "free" },
+      { "q": "How long will I be without a kitchen?", "a": "It depends on the scope of your project. We confirm the schedule in your quote and keep you updated throughout the build." },
+      { "q": "Do you build the cabinetry and fit the benchtops?", "a": "Yes. We build custom cabinetry and install benchtops as part of a complete kitchen renovation." },
+      { "q": "What styles of kitchen do you build?", "a": "From clean, handleless modern designs to classic styles. Your design is planned around your space and how you use it." },
+      { "q": "Which areas do you service?", "a": "We are based in {city}. Tell us your suburb in the quote form and we will confirm we can help." }
+    ]
+  },
+
+  "final": {
+    "eyebrow": "Start your project",
+    "title": "Ready to plan your new kitchen?",
+    "intro": "Answer a few quick questions and we will arrange a site visit and initial consultation.",
+    "panel": "What are you planning?",
+    "note": "Takes about a minute."
+  },
+
+  "funnel": {
+    "types": [
+      { "key": "full", "label": "Full kitchen renovation", "hint": "New layout, cabinetry and benchtops" },
+      { "key": "cabinetry", "label": "New cabinetry", "hint": "Custom-built storage" },
+      { "key": "benchtops", "label": "New benchtops", "hint": "Measured and fitted" },
+      { "key": "unsure", "label": "Not sure yet", "hint": "We will help you decide" }
+    ],
+    "budgets": ["Under $20k", "$20k to $35k", "$35k to $60k", "$60k or more", "Not sure yet"],
+    "timings": ["As soon as possible", "In 1 to 3 months", "In 3 to 6 months", "Just researching"]
+  }
+}

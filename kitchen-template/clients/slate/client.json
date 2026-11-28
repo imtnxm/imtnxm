@@ -1,0 +1,20 @@
+{
+  "name": "Slate Kitchen Renovations",
+  "city": "Brisbane",
+  "state": "QLD",
+  "url": "https://slatekitchenrenovations.com.au",
+  "theme": "slate-oak",
+  "logo": { "image": "", "text": "Slate", "sub": "Kitchen Renovations" },
+  "contact": { "phone": "", "phoneDisplay": "", "email": "" },
+  "claims": { "licensed": true, "insured": true },
+  "hero": { "tags": ["Matte cabinetry", "Stone island", "Brass fittings"] },
+  "images": {
+    "hero": "project-2.jpg",
+    "heroAlt": "Modern kitchen with matte cabinetry, a stone splashback, brass tap and a stone waterfall island",
+    "projects": [
+      { "file": "project-1.jpg", "alt": "Open U-shaped kitchen with dark stained oak cabinetry, granite benchtops, a gas cooktop and slate floor tiles", "tags": ["Dark oak", "Granite", "Slate floor"], "style": "dark-traditional" },
+      { "file": "project-2.jpg", "alt": "Contemporary kitchen with warm matte cabinetry, a stone splashback and a stone waterfall island under glass pendant lights", "tags": ["Matte cabinetry", "Stone", "Brass"], "style": "warm-contemporary" },
+      { "file": "project-3.jpg", "alt": "Bright white kitchen with gloss handleless cabinetry, a veined stone splashback, a large island and marble-look floor", "tags": ["Gloss white", "Veined stone", "Island"], "style": "modern-white" }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "Example Kitchens",
+  "city": "Sydney",
+  "state": "NSW",
+  "url": "",
+  "theme": "navy-copper",
+  "logo": {
+    "image": "",
+    "text": "Example",
+    "sub": "Kitchens"
+  },
+  "contact": {
+    "phone": "0291234567",
+    "phoneDisplay": "(02) 9123 4567",
+    "email": "hello@example.com.au"
+  },
+  "licence": "",
+  "abn": "",
+  "claims": {
+    "licensed": false,
+    "insured": false
+  },
+  "proof": {
+    "rating": "4.8",
+    "reviewCount": "64",
+    "reviewsUrl": "https://example.com"
+  },
+  "formEndpoint": "",
+  "images": {
+    "hero": "project-1.jpg",
+    "heroAlt": "A completed kitchen renovation",
+    "projects": [
+      {
+        "file": "project-1.jpg",
+        "alt": "Describe the photo",
+        "tags": [
+          "Cabinetry",
+          "Benchtop"
+        ]
+      },
+      {
+        "file": "project-2.jpg",
+        "alt": "Describe the photo",
+        "tags": [
+          "Cabinetry",
+          "Benchtop"
+        ]
+      }
+    ]
+  },
+  "reviews": [
+    {
+      "quote": "Example review text, for layout testing only.",
+      "name": "A. Customer",
+      "suburb": "Manly",
+      "project": "Full renovation"
+    }
+  ]
+}

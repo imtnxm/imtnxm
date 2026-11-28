@@ -1,0 +1,13 @@
+{
+  "name": "kitchen-site-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Conversion-focused website template for Australian kitchen renovation businesses. One client.json in, one finished static site out.",
+  "scripts": {
+    "new": "node new.js",
+    "build": "node build.js",
+    "preview": "node build.js --preview",
+    "serve": "cd dist && python3 -m http.server 8000"
+  },
+  "optionalDependencies": { "sharp": "^0.33.0" }
+}

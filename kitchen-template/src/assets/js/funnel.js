@@ -1,12 +1,13 @@
-/* Slate Kitchen Renovations: six-step quote funnel. No dependencies. */
+/* Template: six-step quote funnel. Options come from window.SITE_CONFIG. No dependencies. */
 (function () {
   "use strict";
-  var cfg = window.SLATE_CONFIG || {};
+  var cfg = window.SITE_CONFIG || {};
+  var FUN = cfg.funnel || {};
   var root = document.getElementById("stepRoot");
   var fill = document.getElementById("progressFill");
   var label = document.getElementById("progressLabel");
   var progress = document.getElementById("progress");
-  var STORE = "slate_quote_v1";
+  var STORE = "quote_v1_" + (cfg.businessName || "site").toLowerCase().replace(/[^a-z0-9]+/g, "");
   var TOTAL = 6;
 
   function track(ev, data) { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: ev }, data || {})); }
@@ -21,7 +22,7 @@
 
   /* Prefill from links on the homepage: ?type= ?suburb= ?style= */
   var qs = new URLSearchParams(location.search);
-  var TYPES = { full: "Full kitchen renovation", cabinetry: "New cabinetry", benchtops: "New benchtops", unsure: "Not sure yet" };
+  var TYPES = {}; (FUN.types || []).forEach(function (x) { TYPES[x.key] = x.label; });
   if (qs.get("type") && TYPES[qs.get("type")] && !state.a.projectType) {
     state.a.projectType = TYPES[qs.get("type")];
     state.step = Math.max(state.step, 2);
@@ -57,13 +58,13 @@
 
   var STEPS = [
     { key: "projectType", title: "What are you planning?", hint: "Pick the closest match. You can add detail later.",
-      opts: [["Full kitchen renovation", "New layout, cabinetry and benchtops"], ["New cabinetry", "Custom-built storage"], ["New benchtops", "Stone, marble or timber"], ["Not sure yet", "We will help you decide"]] },
+      opts: (FUN.types || []).map(function (x) { return [x.label, x.hint || ""]; }) },
     { key: "layout", title: "What shape is your kitchen?", hint: "A rough idea is fine.",
       opts: [["Galley", "", "galley"], ["L-shape", "", "lshape"], ["U-shape", "", "ushape"], ["Island", "", "island"], ["Not sure", "", "unsure"]] },
     { key: "budget", title: "What is your rough budget?", hint: "This helps us suggest options that suit you. It is not a commitment.",
-      opts: [["Under $20k"], ["$20k to $35k"], ["$35k to $60k"], ["$60k or more"], ["Not sure yet"]] },
+      opts: (FUN.budgets || []).map(function (x) { return [x]; }) },
     { key: "timing", title: "When would you like to start?",
-      opts: [["As soon as possible"], ["In 1 to 3 months"], ["In 3 to 6 months"], ["Just researching"]] }
+      opts: (FUN.timings || []).map(function (x) { return [x]; }) }
   ];
 
   /* ---------- rendering ---------- */
@@ -215,7 +216,7 @@
     var a = state.a;
     if ((document.getElementById("website") || {}).value) { state.done = true; return renderDone(); } // honeypot: bots only
     if (!cfg.formEndpoint) {
-      console.error("Slate quote form: set formEndpoint in js/config.js. The enquiry was NOT sent.");
+      console.error("Quote form: set formEndpoint in client.json and rebuild. The enquiry was NOT sent.");
       showError(errBox, "This form is not connected to an inbox yet, so your details have not been sent. " + contactFallback());
       return;
     }
@@ -236,7 +237,7 @@
         renderDone();
       })
       .catch(function (err) {
-        console.error("Slate quote form failed:", err);
+        console.error("Quote form failed:", err);
         btn.disabled = false; btn.textContent = "Send my details";
         showError(errBox, "Sorry, something went wrong and your details were not sent. " + contactFallback());
       });
